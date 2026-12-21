@@ -1,0 +1,61 @@
+name: Daily GPU-Mod-Tracker
+
+on:
+  schedule:
+    - cron: "0 6 * * *"   # täglich 06:00 UTC (07:00/08:00 Berlin)
+  workflow_dispatch: {}    # manuell auslösbar
+
+permissions:
+  contents: write          # darf RANKING.md + runs/ zurück committen
+
+concurrency:
+  group: daily-tracker
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: pip install -r requirements.txt
+
+      - name: Collect candidates
+        env:
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+          REDDIT_USER_AGENT: ${{ secrets.REDDIT_USER_AGENT }}
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+        run: python3 collect/collect.py > candidates-$(date +%F).json
+
+      - name: AI research + classify
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          RESEARCH_MODEL: ${{ vars.RESEARCH_MODEL }}   # optional, Default claude-opus-5-5
+        run: |
+          # DB aus allen bisherigen Läufen aufbauen (rebuild-fest; DB ist gitignored)
+          for f in db/runs/*.json; do python3 db/tracker.py ingest "$f"; done
+          python3 research/research.py candidates-$(date +%F).json db/runs/$(date +%F).json
+
+      - name: Ingest new run + render
+        run: |
+          python3 db/tracker.py ingest db/runs/$(date +%F).json
+          python3 render/render.py > RANKING.md
+          python3 db/tracker.py report > TRENDS.md || true
+
+      - name: Commit results
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add db/runs/ RANKING.md TRENDS.md
+          if git diff --cached --quiet; then
+            echo "Keine Änderungen."
+          else
+            git commit -m "Daily tracker update $(date +%F)"
+            git push
+          fi

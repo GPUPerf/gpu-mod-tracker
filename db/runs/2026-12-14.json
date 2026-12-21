@@ -1,0 +1,19 @@
+{"cards":[
+ {"card_id":"rtx2080ti-stock","name":"RTX 2080 Ti","variant":"stock","base_card_id":null,"gpu_die":"TU102-300A","fab":"TSMC 12nm","shaders":4352,"bus_interface":"PCIe 3.0 x16","mem_type":"GDDR6","mem_gb":11,"mem_bus_bits":352,"bandwidth_gbs":616,"boost_mhz":1545,"board_power_w":250,"fp16_tflops":null,"device_id":"10DE:1E07","mem_modules":"11x 1GB","mod_method":null,"reversible":null,"workshop_relevance":null,"diag_notes":null,"updated_at":"2026-12-14"},
+ {"card_id":"rtx2080ti-22gb-mod","name":"RTX 2080 Ti 22GB","variant":"mod","base_card_id":"rtx2080ti-stock","gpu_die":"TU102-300A","fab":"TSMC 12nm","shaders":4352,"bus_interface":"PCIe 3.0 x16","mem_type":"GDDR6","mem_gb":22,"mem_bus_bits":352,"bandwidth_gbs":616,"boost_mhz":null,"board_power_w":250,"fp16_tflops":null,"device_id":"10DE:1E07","mem_modules":"11x 2GB (Samsung)","mod_method":"Chip-Swap 1GB->2GB + Strap","reversible":true,"workshop_relevance":5,"diag_notes":"Siehe Florians eigenen Umbau (Projekt-Memory 2080ti-22gb-mod)","updated_at":"2026-12-14"},
+ {"card_id":"cmp170hx-10gb-a100-40gb","name":"CMP 170HX 10GB -> A100 40GB VBIOS","variant":"mod","base_card_id":"cmp170hx-stock","gpu_die":"GA100","fab":"TSMC 7nm","shaders":null,"bus_interface":"PCIe 3.0 x4 (nach RIR-Burn)","mem_type":"HBM2e","mem_gb":40,"mem_bus_bits":null,"bandwidth_gbs":null,"boost_mhz":null,"board_power_w":null,"fp16_tflops":null,"device_id":"10DE:2082","mem_modules":"HBM2e","mod_method":"RIR-Fuse-Burn (SMs bis 128) + A100-40GB-VBIOS","reversible":false,"workshop_relevance":2,"diag_notes":"Einzelbericht 02.12., keine Device-ID/SM-Auslesung gepostet; GSP-Bootfehler auf manchen Karten","updated_at":"2026-12-14"}
+],
+"observations":[
+ {"obs_date":"2026-12-14","card_id":"rtx5090-stock","price":6499.99,"currency":"USD","availability":"retail","source_url":"https://shattered.io/cpu-vs-gpu-upgrade-order-rtx-5090-1999-msrp-vs-6499-listing-dec-14/","confidence":"confirmed"},
+ {"obs_date":"2026-12-14","card_id":"rtx4090-stock","price":3000,"currency":"USD","availability":"used","source_url":"https://www.flipifyapp.com/price-tracker/nvidia-geforce-rtx-4090","confidence":"confirmed"},
+ {"obs_date":"2026-12-14","card_id":"rtx2080ti-22gb-mod","price":500,"currency":"USD","availability":"listing","source_url":"https://www.tomshardware.com/pc-components/gpus/pre-modded-rtx-2080-ti-cards-with-22gb-of-vram-surface-on-ebay-for-usd500-hong-kong-based-seller-offers-ai-friendly-memory-mod-for-a-reasonable-price","confidence":"confirmed"}
+],
+"finds":[
+ {"find_date":"2026-12-14","title":"CMP 170HX 10GB auf A100-40GB-VBIOS umgestellt (cmp.wiki, Einzelbericht 02.12.)","url":"https://cmp.wiki/wiki/Unlocks","category":"unlock","card_id":"cmp170hx-10gb-a100-40gb","confidence":"unconfirmed"},
+ {"find_date":"2026-12-14","title":"darkmaniac7 cmp170hx-8gb-vfi-tools: Pico-2-Glitch-Bench ohne Löten (MIT)","url":"https://github.com/darkmaniac7/cmp170hx-8gb-vfi-tools","category":"repair-tool","card_id":"cmp170hx-80gb-vfi","confidence":"confirmed"},
+ {"find_date":"2026-12-14","title":"Huang bestätigt Abfluss von NVIDIA-Chips nach China, neue Eigentums-Policy","url":"https://www.vlsi.kr/en/weekly-silicon-2026-12-13-en/","category":"new-gpu","card_id":null,"confidence":"confirmed"},
+ {"find_date":"2026-12-14","title":"GTX 970 8GB: Tom's Hardware bestätigt Strap-Mod (Folgeberichte)","url":"https://www.tomshardware.com/video-games/retro-gaming/redditor-doubles-a-usd30-geforce-gtx-970-to-8gb-of-vram-with-a-philips-clothes-iron-soldering-a-single-resistor-unlocks-nvidias-built-in-vbios-profile","category":"vram-mod","card_id":"gtx970-8gb-mod","confidence":"confirmed"}
+],
+"sop_tools":[
+ {"entry_id":"cmp170hx-hw-glitch","tools":"Raspberry Pi Pico 2 (RP2350), 4 Nadelsonden (SDA, SCL, PEX_RST_BUF, GND), optional NVVDD; pico-ga100vfi + darkmaniac7/cmp170hx-8gb-vfi-tools (MIT); Host ohne NVIDIA-Treiber (pci-stub), Secure Boot aus","updated_at":"2026-12-14"}
+]}

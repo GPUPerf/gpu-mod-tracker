@@ -1,0 +1,136 @@
+{
+  "sop_tools": [
+    {
+      "entry_id": "cmp170hx-sw-unlock",
+      "kind": "sop",
+      "card_mod": "CMP 170HX VRAM+Compute (SW)",
+      "source_url": "https://github.com/d3dx9/cmpunlocker",
+      "difficulty": "niedrig",
+      "tools": "Linux, Python, nvidia-open 580",
+      "steps": "install.sh -> Daemon setzt bei Boot neu",
+      "risks": "VRAM-Qualitaet, kein ECC",
+      "status": "belegt",
+      "updated_at": "2026-11-24"
+    },
+    {
+      "entry_id": "cmp170hx-hw-glitch",
+      "kind": "sop",
+      "card_mod": "CMP 170HX 80GB Hardware-Glitch",
+      "source_url": "https://hothardware.com/news/8-hack-unleashes-80gb-in-nvidias-8gb-mining-gpu-to-beat-an-a100",
+      "difficulty": "sehr hoch",
+      "tools": "STM32-Glitcher, Loeten",
+      "steps": "Widerstand ab -> Spannungspuls -> Fuse schreiben",
+      "risks": "Permanenter Brick",
+      "status": "unbelegt",
+      "updated_at": "2026-11-24"
+    },
+    {
+      "entry_id": "geforce-compute-unlock",
+      "kind": "sop",
+      "card_mod": "GeForce Compute-Unlock (RTX 20/30/40)",
+      "source_url": "https://github.com/Zagitta/gpu-unlock",
+      "difficulty": "mittel",
+      "tools": "Linux, Kernel-Cmdline",
+      "steps": "Modul bauen, gpu_unlock.targets=all",
+      "risks": "Karte waermer",
+      "status": "experimentell",
+      "updated_at": "2026-11-24"
+    },
+    {
+      "entry_id": "rtx3070-16gb-vram",
+      "kind": "sop",
+      "card_mod": "RTX 3070 -> 16GB VRAM",
+      "source_url": "https://www.tomshardware.com/news/16gb-rtx-3070-mod",
+      "difficulty": "sehr hoch",
+      "tools": "Rework-Station, 2GB-GDDR6, BIOS-Reader",
+      "steps": "Chips tauschen -> Straps loeten -> Verify",
+      "risks": "PCB-/BGA-Schaden",
+      "status": "belegt",
+      "updated_at": "2026-11-24"
+    },
+    {
+      "entry_id": "bios-flash-mining",
+      "kind": "sop",
+      "card_mod": "BIOS-Flash Mining->Standard",
+      "source_url": "",
+      "difficulty": "mittel",
+      "tools": "CH341A-Flasher, nvflash",
+      "steps": "vBIOS sichern -> flashen -> Display pruefen",
+      "risks": "Brick bei falschem vBIOS",
+      "status": "ausgereift",
+      "updated_at": "2026-11-24"
+    },
+    {
+      "entry_id": "video-sapviipp1ce",
+      "kind": "sop",
+      "card_mod": "Video-SOP saPvIIPP1cE",
+      "source_url": "https://www.youtube.com/watch?v=saPvIIPP1cE",
+      "difficulty": "",
+      "tools": "",
+      "steps": "",
+      "risks": "",
+      "status": "zu-sichten",
+      "updated_at": "2026-11-24"
+    },
+    {
+      "entry_id": "tool-unlock-manager",
+      "kind": "tool",
+      "card_mod": "Unlock-Manager (GUI/CLI)",
+      "source_url": "",
+      "difficulty": "",
+      "tools": "Python/NVML",
+      "steps": "Wrapper cmpunlocker+gpu-unlock, Autoerkennung, Reapply",
+      "risks": "",
+      "status": "roadmap",
+      "updated_at": "2026-11-24"
+    },
+    {
+      "entry_id": "tool-ocuv-manager",
+      "kind": "tool",
+      "card_mod": "OC/UV-Profilmanager (Linux)",
+      "source_url": "",
+      "difficulty": "",
+      "tools": "nvidia-settings/NVML",
+      "steps": "Per-Karte Takt/Spannung/Power-Profile",
+      "risks": "",
+      "status": "roadmap",
+      "updated_at": "2026-11-24"
+    },
+    {
+      "entry_id": "tool-bios-flash",
+      "kind": "tool",
+      "card_mod": "BIOS-Flash-Assistent",
+      "source_url": "",
+      "difficulty": "",
+      "tools": "nvflash, Strap-Editor",
+      "steps": "vBIOS Backup/Restore, Strap-Editor, Safety-Checks",
+      "risks": "",
+      "status": "roadmap",
+      "updated_at": "2026-11-24"
+    },
+    {
+      "entry_id": "tool-monitoring-diag",
+      "kind": "tool",
+      "card_mod": "Monitoring & Diagnose",
+      "source_url": "",
+      "difficulty": "",
+      "tools": "VRAM-Test, NVML",
+      "steps": "VRAM-Fehlerrate, Temp/Power, Dioden/Spannung pro Pin (Viewer)",
+      "risks": "",
+      "status": "roadmap",
+      "updated_at": "2026-11-24"
+    },
+    {
+      "entry_id": "tool-llm-diag",
+      "kind": "tool",
+      "card_mod": "LLM/AI-Diagnoseassistent",
+      "source_url": "",
+      "difficulty": "",
+      "tools": "LLM",
+      "steps": "Fehlerbild -> Hotspots/Bauteile aus Attributschema",
+      "risks": "",
+      "status": "roadmap",
+      "updated_at": "2026-11-24"
+    }
+  ]
+}

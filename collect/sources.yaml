@@ -1,0 +1,51 @@
+# Quellen für den täglichen Collector. Erweiterbar ohne Code-Änderung.
+# Reddit braucht REDDIT_CLIENT_ID / REDDIT_CLIENT_SECRET / REDDIT_USER_AGENT (GitHub Secrets).
+reddit_subreddits:
+  - nvidia
+  - LocalLLaMA
+  - hardware
+  - buildapc
+  - gpumining
+reddit_search_terms:
+  - "VRAM mod"
+  - "unlock"
+  - "CMP 170HX"
+  - "48GB"
+  - "96GB"
+reddit_limit_per_sub: 40
+
+# RSS-Feeds der Fachpresse (frei abrufbar, kein Key nötig)
+rss_feeds:
+  - https://www.tomshardware.com/feeds/all
+  - https://www.techpowerup.com/rss/news
+  - https://wccftech.com/feed/
+  - https://videocardz.com/feed
+
+# X/Twitter ist standardmäßig aus: API kostenpflichtig/limitiert.
+# Zum Aktivieren X_BEARER_TOKEN als Secret setzen und enable: true.
+x:
+  enable: false
+  queries:
+    - "CMP 170HX unlock"
+    - "GPU VRAM mod"
+  max_results: 30
+
+# Nur Fundstücke behalten, deren Titel/Text eins dieser Keywords enthält.
+keywords:
+  - vram
+  - unlock
+  - mod
+  - cmp
+  - hbm
+  - gddr
+  - tflops
+  - bios
+  - flash
+  - repair
+  - reball
+  - 48gb
+  - 96gb
+  - 16gb
+  - a100
+  - "4090"
+  - "5090"

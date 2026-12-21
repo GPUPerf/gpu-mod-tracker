@@ -1,0 +1,6 @@
+# Rebuildbar aus db/runs/*.json – nicht versionieren
+db/gpu_tracker.duckdb
+__pycache__/
+*.pyc
+.venv/
+candidates-*.json
